@@ -1,0 +1,153 @@
+{
+    "name": "PIPE_EXTRAE_DATOS_ADLS",
+    "objectId": "2325bcbf-791d-4b8b-b5ab-a90ea44dcc06",
+    "properties": {
+        "activities": [
+            {
+                "name": "Extrae_ADLS_csv",
+                "description": "Extrae archivos CSV correspondientes a: ventas, marketing, valorizaciones, leads, portales inmobiliarios a la carpeta de bronze",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "Extrae_ADLS_csv_Archivos",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "source": {
+                        "type": "BinarySource",
+                        "storeSettings": {
+                            "type": "AzureBlobFSReadSettings",
+                            "recursive": true
+                        },
+                        "formatSettings": {
+                            "type": "BinaryReadSettings"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "type": "Binary",
+                            "typeProperties": {
+                                "location": {
+                                    "type": "AzureBlobFSLocation",
+                                    "folderPath": "raw_data",
+                                    "fileSystem": "realstate"
+                                }
+                            },
+                            "externalReferences": {
+                                "connection": "fd245de6-d08e-4e56-ad2e-c1e1eee1f172"
+                            }
+                        }
+                    },
+                    "sink": {
+                        "type": "BinarySink",
+                        "storeSettings": {
+                            "type": "LakehouseWriteSettings"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "linkedService": {
+                                "name": "LKH_PRY_MARTINICA",
+                                "properties": {
+                                    "annotations": [],
+                                    "type": "Lakehouse",
+                                    "typeProperties": {
+                                        "workspaceId": "894bc473-794c-47d8-b438-c56e07c4ac56",
+                                        "artifactId": "5f45f7fd-0769-45e9-a30c-1839ec3435ae",
+                                        "rootFolder": "Files"
+                                    }
+                                }
+                            },
+                            "type": "Binary",
+                            "typeProperties": {
+                                "location": {
+                                    "type": "LakehouseLocation",
+                                    "folderPath": "Bronze"
+                                }
+                            }
+                        }
+                    },
+                    "enableStaging": false
+                }
+            },
+            {
+                "name": "Extrae_ADLS_csv_Archivos",
+                "description": "Extrae archivos CSV correspondientes a: ventas, marketing, valorizaciones, leads, portales inmobiliarios a la carpeta Archivos",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "source": {
+                        "type": "BinarySource",
+                        "storeSettings": {
+                            "type": "AzureBlobFSReadSettings",
+                            "recursive": true
+                        },
+                        "formatSettings": {
+                            "type": "BinaryReadSettings"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "type": "Binary",
+                            "typeProperties": {
+                                "location": {
+                                    "type": "AzureBlobFSLocation",
+                                    "folderPath": "raw_data",
+                                    "fileSystem": "realstate"
+                                }
+                            },
+                            "externalReferences": {
+                                "connection": "fd245de6-d08e-4e56-ad2e-c1e1eee1f172"
+                            }
+                        }
+                    },
+                    "sink": {
+                        "type": "BinarySink",
+                        "storeSettings": {
+                            "type": "LakehouseWriteSettings"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "linkedService": {
+                                "name": "LKH_PRY_MARTINICA",
+                                "properties": {
+                                    "annotations": [],
+                                    "type": "Lakehouse",
+                                    "typeProperties": {
+                                        "workspaceId": "894bc473-794c-47d8-b438-c56e07c4ac56",
+                                        "artifactId": "5f45f7fd-0769-45e9-a30c-1839ec3435ae",
+                                        "rootFolder": "Files"
+                                    }
+                                }
+                            },
+                            "type": "Binary",
+                            "typeProperties": {
+                                "location": {
+                                    "type": "LakehouseLocation",
+                                    "folderPath": "Archivos"
+                                }
+                            }
+                        }
+                    },
+                    "enableStaging": false
+                }
+            }
+        ],
+        "lastModifiedByObjectId": "3b951f70-6d85-4b4a-99d7-475b209a3deb",
+        "lastPublishTime": "2025-08-25T03:13:38Z"
+    }
+}
